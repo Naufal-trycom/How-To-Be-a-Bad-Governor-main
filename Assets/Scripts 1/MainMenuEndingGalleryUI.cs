@@ -26,8 +26,11 @@ public class MainMenuEndingGalleryUI : MonoBehaviour
 
     private static void TryAttachToMainMenu()
     {
-        MainMenuController menu = FindAnyObjectByType<MainMenuController>();
-        if (menu == null || FindAnyObjectByType<MainMenuEndingGalleryUI>() != null)
+        bool isMainMenu = SceneManager.GetActiveScene().name == "MainMenuScene"
+            || FindAnyObjectByType<MainMenu>() != null
+            || FindAnyObjectByType<MainMenuController>() != null;
+
+        if (!isMainMenu || FindAnyObjectByType<MainMenuEndingGalleryUI>() != null)
         {
             return;
         }
