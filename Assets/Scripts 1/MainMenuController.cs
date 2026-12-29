@@ -12,10 +12,13 @@ public class MainMenuController : MonoBehaviour
     [Header("Menu UI")]
     public CanvasGroup mainMenuGroup;
     public CanvasGroup settingsGroup;
+    public CanvasGroup endingGalleryGroup;
     public Button startButton;
     public Button settingsButton;
+    public Button endingGalleryButton;
     public Button quitButton;
     public Button closeSettingsButton;
+    public Button closeGalleryButton;
     public Slider volumeSlider;
     public Toggle fullscreenToggle;
 
@@ -54,14 +57,16 @@ public class MainMenuController : MonoBehaviour
 
     private void Start()
     {
+        GameSettings.ApplyAll();
+
         if (volumeSlider != null)
         {
-            volumeSlider.value = AudioListener.volume;
+            volumeSlider.value = GameSettings.MasterVolume;
         }
 
         if (fullscreenToggle != null)
         {
-            fullscreenToggle.isOn = Screen.fullScreen;
+            fullscreenToggle.isOn = GameSettings.Fullscreen;
         }
 
         ShowMainMenu();
@@ -80,23 +85,34 @@ public class MainMenuController : MonoBehaviour
     public void ShowSettings()
     {
         SetCanvasGroupVisible(mainMenuGroup, false);
+        SetCanvasGroupVisible(endingGalleryGroup, false);
         SetCanvasGroupVisible(settingsGroup, true);
+    }
+
+    public void ShowEndingGallery()
+    {
+        SetCanvasGroupVisible(mainMenuGroup, false);
+        SetCanvasGroupVisible(settingsGroup, false);
+        SetCanvasGroupVisible(endingGalleryGroup, true);
     }
 
     public void ShowMainMenu()
     {
         SetCanvasGroupVisible(mainMenuGroup, true);
         SetCanvasGroupVisible(settingsGroup, false);
+        SetCanvasGroupVisible(endingGalleryGroup, false);
     }
 
     public void SetVolume(float volume)
     {
-        AudioListener.volume = Mathf.Clamp01(volume);
+        GameSettings.MasterVolume = volume;
+        GameSettings.Save();
     }
 
     public void SetFullscreen(bool fullscreen)
     {
-        Screen.fullScreen = fullscreen;
+        GameSettings.Fullscreen = fullscreen;
+        GameSettings.Save();
     }
 
     public void QuitGame()
