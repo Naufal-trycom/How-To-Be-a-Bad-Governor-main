@@ -6,7 +6,7 @@ using Yarn.Unity;
 /// <summary>
 /// Provides audio and subtle visual feedback when the player makes a dialogue choice.
 /// </summary>
-public class DecisionFeedbackController : DialoguePresenterBase
+public class DecisionFeedbackController : MonoBehaviour
 {
     [Header("Audio")]
     public AudioSource sfxSource;
@@ -27,24 +27,6 @@ public class DecisionFeedbackController : DialoguePresenterBase
             sfxSource = gameObject.AddComponent<AudioSource>();
             sfxSource.playOnAwake = false;
         }
-    }
-
-    public override YarnTask OnDialogueStartedAsync()
-    {
-        return YarnTask.CompletedTask;
-    }
-
-    public override YarnTask OnDialogueCompleteAsync()
-    {
-        return YarnTask.CompletedTask;
-    }
-
-    public override async YarnTask<DialogueOption> RunOptionsAsync(DialogueOption[] dialogueOptions, LineCancellationToken cancellationToken)
-    {
-        // Let the primary OptionsPresenter handle the selection; we just listen for completion
-        // and play feedback if this presenter is used alongside it, or trigger via PlayDecisionFeedback().
-        await YarnTask.WaitUntilCanceled(cancellationToken.NextContentToken).SuppressCancellationThrow();
-        return null;
     }
 
     /// <summary>
